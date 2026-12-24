@@ -31,9 +31,9 @@ export default function DoDashboard({ db, user, onOpenLeads, onOpenTargets }: {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">Development Officer Dashboard</h1>
+        <h1 className="text-xl font-bold sm:text-2xl">Development Officer Dashboard</h1>
         <p className="text-sm text-slate-500">{user.name} · your team only · {month} (IST)</p>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -44,16 +44,16 @@ export default function DoDashboard({ db, user, onOpenLeads, onOpenTargets }: {
           sub={`${teamActuals.policies} of ${teamTarget.policies} this month`} onClick={onOpenTargets} />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <h2 className="mb-3 font-semibold">Team leads by stage</h2>
           <StageChart db={db} leads={leads} />
         </section>
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <h2 className="mb-3 font-semibold">Team target vs actual — {month}</h2>
           <TargetVsActual target={teamTarget} actuals={teamActuals} month={month} />
         </section>
       </div>
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <h2 className="mb-3 font-semibold">Individual agent performance — {month}</h2>
         {agents.length === 0 ? (
           <EmptyState title="No agents in your team yet" hint="Add agents from the Team page." />

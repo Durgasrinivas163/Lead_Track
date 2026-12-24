@@ -60,7 +60,7 @@ export default function LeadDetailPage({ db, user, leadId, mutate, onBack }: {
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold">{lead.name}</h1>
+            <h1 className="text-xl font-bold sm:text-2xl">{lead.name}</h1>
             <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
               <span className="inline-flex items-center gap-1"><Phone className="h-4 w-4" /> {lead.mobile}</span>
               {lead.area && <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" /> {lead.area}</span>}

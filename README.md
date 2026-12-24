@@ -137,6 +137,28 @@ npm run preview    # preview the production build
 4. **Deploy**, open the URL, and log in. Auth works on the deployed domain
    because Supabase Auth is called directly from the browser with the anon key.
 
+## 10. PWA — installable, works offline, responsive
+
+The production build is a **Progressive Web App** (`vite-plugin-pwa` in
+`vite.config.ts`): `dist/manifest.webmanifest` + a Workbox service worker
+(`/sw.js`) precache the app shell, so LeadTrack can be **installed** on
+Android/desktop (browser install prompt — shown as a small pill in the app)
+or iOS (**Share → Add to Home Screen**) and opened offline like a native app.
+Supabase API calls are deliberately *not* cached, so data is always fresh
+when online; after deploys, `vercel.json` serves `/sw.js` with
+`Cache-Control: no-cache` so updates arrive immediately (`registerType:
+autoUpdate`). Icons live in `public/icons/`, theme color `#047857`.
+
+Layout is fluid at every width — no dead space beside the sidebar:
+
+- **Desktop (≥768px):** fixed 240px sidebar; the content column is offset by
+  exactly that width and centered only within the remaining space.
+- **Tablet:** table columns disclose progressively (Area/Follow-up at `lg`,
+  Created at `xl`) instead of squeezing/wrapping.
+- **Mobile (<768px):** slim top bar + app-style **bottom navigation**
+  (safe-area aware), compact lead cards, search + stage filter on one row,
+  16px inputs (no iOS focus zoom), `100dvh` and viewport-fit handling.
+
 ## How security / RLS isolation works
 
 - Exactly three roles: `master_admin`, `do`, `agent`. One `profiles` table;

@@ -18,9 +18,9 @@ export default function AgentDashboard({ db, user, onOpenLeads, onOpenLead }: {
     .slice(0, 5);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">My Dashboard</h1>
+        <h1 className="text-xl font-bold sm:text-2xl">My Dashboard</h1>
         <p className="text-sm text-slate-500">{user.name} · {month} (IST)</p>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -32,7 +32,7 @@ export default function AgentDashboard({ db, user, onOpenLeads, onOpenLead }: {
         <StatCard label="Lost" value={byStageName('Lost')} icon={<XCircle className="h-5 w-5" />} onClick={onOpenLeads} />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <h2 className="mb-3 flex items-center gap-2 font-semibold"><CalendarClock className="h-5 w-5 text-emerald-700" /> Upcoming follow-ups</h2>
           {upcoming.length === 0 ? (
             <EmptyState title="No upcoming follow-ups" hint="Set a next follow-up date on a lead to see it here." />
@@ -49,7 +49,7 @@ export default function AgentDashboard({ db, user, onOpenLeads, onOpenLead }: {
             </ul>
           )}
         </section>
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <h2 className="mb-3 font-semibold">My target vs actual — {month}</h2>
           <TargetVsActual target={targetFor(db, user.id, month)} actuals={actualsFor(db, user.id, month)} month={month} />
         </section>

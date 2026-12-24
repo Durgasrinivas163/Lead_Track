@@ -30,20 +30,22 @@ export default function LeadsPage({ db, user, mutate, onOpenLead }: {
   const title = user.role === 'agent' ? 'My Leads' : user.role === 'do' ? 'Team Leads' : 'All Leads';
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold">{title}</h1>
-          <p className="text-sm text-slate-500">{leads.length} lead{leads.length === 1 ? '' : 's'}</p>
-        </div>
-        <button type="button" onClick={() => setAdding((v) => !v)} className={btnPrimary}>
-          <Plus className="h-4 w-4" aria-hidden /> Add lead
+    <div className="space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="min-w-0 truncate text-xl font-bold sm:text-2xl">
+          {title}{' '}
+          <span className="text-sm font-normal text-slate-500">{leads.length} lead{leads.length === 1 ? '' : 's'}</span>
+        </h1>
+        <button type="button" onClick={() => setAdding((v) => !v)} className={`${btnPrimary} shrink-0`} aria-expanded={adding}>
+
+          <Plus className="h-4 w-4" aria-hidden />
+          <span className="sm:hidden">Add</span><span className="hidden sm:inline">Add lead</span>
         </button>
       </div>
 
       {adding && (
-        <section className="rounded-xl border border-emerald-200 bg-white p-5 shadow-sm">
-          <h2 className="mb-4 font-semibold">New lead <span className="font-normal text-slate-500">(starts in stage: New)</span></h2>
+        <section className="rounded-xl border border-emerald-200 bg-white p-4 shadow-sm">
+          <h2 className="mb-3 font-semibold">New lead <span className="font-normal text-slate-500">(starts in stage: New)</span></h2>
           <LeadForm
             db={db} actor={user} assignableAgents={assignableAgents}
             onCancel={() => setAdding(false)}
@@ -52,13 +54,14 @@ export default function LeadsPage({ db, user, mutate, onOpenLead }: {
         </section>
       )}
 
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <label className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" aria-hidden />
-          <input className={`${inputCls} pl-9`} placeholder="Search name, mobile or area…" value={search}
+      {/* Search + stage stay on one row at every width */}
+      <div className="flex gap-2">
+        <label className="relative min-w-0 flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden />
+          <input className={`${inputCls} h-10 pl-9`} placeholder="Search name, mobile or area…" value={search}
             onChange={(e) => setSearch(e.target.value)} aria-label="Search leads" />
         </label>
-        <select className={`${inputCls} sm:w-56`} value={stageId} onChange={(e) => setStageId(e.target.value)} aria-label="Filter by stage">
+        <select className={`${inputCls} h-10 w-[36%] shrink-0 sm:w-52`} value={stageId} onChange={(e) => setStageId(e.target.value)} aria-label="Filter by stage">
           <option value="">All stages</option>
           {sortedStages(db).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>

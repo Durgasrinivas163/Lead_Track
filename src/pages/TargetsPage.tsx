@@ -40,7 +40,7 @@ export default function TargetsPage({ db, user, mutate }: { db: Db; user: Profil
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">{user.role === 'agent' ? 'My Monthly Target' : 'Monthly Targets'}</h1>
+          <h1 className="text-xl font-bold sm:text-2xl">{user.role === 'agent' ? 'My Monthly Target' : 'Monthly Targets'}</h1>
           <p className="text-sm text-slate-500">Leads added · meetings held · policies issued · actual premium (IST month)</p>
         </div>
         <div>

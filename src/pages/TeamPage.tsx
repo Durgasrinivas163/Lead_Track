@@ -46,7 +46,7 @@ export default function TeamPage({ db, user, mutate, demoMode }: {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Team</h1>
+          <h1 className="text-xl font-bold sm:text-2xl">Team</h1>
           <p className="text-sm text-slate-500">
             {user.role === 'master_admin' ? 'All Development Officers and agents' : 'Agents in your team only'}
           </p>
@@ -111,19 +111,19 @@ export default function TeamPage({ db, user, mutate, demoMode }: {
         <EmptyState title="No team members yet" hint="Add your first agent to get started." />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[640px] text-left text-[13px]">
             <thead className="bg-emerald-50 text-xs uppercase tracking-wide text-emerald-900">
-              <tr><th className="px-4 py-3">Name</th><th className="px-4 py-3">Email</th><th className="px-4 py-3">Role</th><th className="px-4 py-3">Team</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Action</th></tr>
+              <tr><th className="whitespace-nowrap px-3 py-2">Name</th><th className="whitespace-nowrap px-3 py-2">Email</th><th className="whitespace-nowrap px-3 py-2">Role</th><th className="whitespace-nowrap px-3 py-2">Team</th><th className="whitespace-nowrap px-3 py-2">Status</th><th className="whitespace-nowrap px-3 py-2">Action</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {people.map((p) => (
                 <tr key={p.id} className={p.active ? '' : 'opacity-50'}>
-                  <td className="px-4 py-3 font-medium">{p.name}</td>
-                  <td className="px-4 py-3">{p.email}</td>
-                  <td className="px-4 py-3">{ROLE_LABEL[p.role]}</td>
-                  <td className="px-4 py-3">{doName(p)}</td>
-                  <td className="px-4 py-3">{p.active ? 'Active' : 'Inactive'}</td>
-                  <td className="px-4 py-3">
+                  <td className="whitespace-nowrap px-3 py-2 font-medium">{p.name}</td>
+                  <td className="whitespace-nowrap px-3 py-2">{p.email}</td>
+                  <td className="whitespace-nowrap px-3 py-2">{ROLE_LABEL[p.role]}</td>
+                  <td className="whitespace-nowrap px-3 py-2">{doName(p)}</td>
+                  <td className="whitespace-nowrap px-3 py-2">{p.active ? 'Active' : 'Inactive'}</td>
+                  <td className="whitespace-nowrap px-3 py-2">
                     {p.active ? (
                       <button type="button" onClick={() => setConfirm(p)} className="inline-flex items-center gap-1 font-medium text-red-700 hover:underline">
                         <UserX className="h-4 w-4" /> Deactivate

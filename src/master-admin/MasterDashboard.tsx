@@ -30,9 +30,9 @@ export default function MasterDashboard({ db, onOpenLeads, onOpenTargets }: {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">Master Admin Dashboard</h1>
+        <h1 className="text-xl font-bold sm:text-2xl">Master Admin Dashboard</h1>
         <p className="text-sm text-slate-500">All Development Officers, agents, leads and targets · {month} (IST)</p>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
@@ -43,11 +43,11 @@ export default function MasterDashboard({ db, onOpenLeads, onOpenTargets }: {
         <StatCard label="Actual premium" value={formatInr(premium)} icon={<BadgeIndianRupee className="h-5 w-5" />} />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <h2 className="mb-3 font-semibold">Leads by stage</h2>
           <StageChart db={db} leads={db.leads} />
         </section>
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-semibold">Overall target performance — {month}</h2>
             <button type="button" onClick={onOpenTargets} className="inline-flex items-center gap-1 text-sm font-medium text-emerald-800 hover:underline">
