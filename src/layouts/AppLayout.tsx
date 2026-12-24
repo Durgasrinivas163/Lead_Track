@@ -3,6 +3,7 @@ import { LayoutDashboard, LogOut, Settings, Target, UserRound, Users } from 'luc
 import type { Profile } from '../types';
 import { ROLE_LABEL } from '../types';
 import InstallPrompt from '../components/InstallPrompt';
+import Logo from '../components/Logo';
 
 export type Route =
   | { name: 'dashboard' }
@@ -55,7 +56,7 @@ export default function AppLayout({ user, route, demoMode, onNavigate, onLogout,
 
   const brand = (compact = false) => (
     <div className="flex min-w-0 items-center gap-2">
-      <span className={`flex shrink-0 items-center justify-center rounded-lg bg-emerald-700 font-bold text-white ${compact ? 'h-8 w-8 text-base' : 'h-9 w-9 text-lg'}`}>L</span>
+      <Logo className={`shrink-0 ${compact ? 'h-8 w-8' : 'h-9 w-9'}`} />
       <div className="min-w-0 leading-tight">
         <p className="truncate text-[15px] font-bold text-slate-900">LeadTrack</p>
         {!compact && <p className="truncate text-[11px] text-slate-500">Lead &amp; Target Tracking</p>}

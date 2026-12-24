@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { LogIn, RotateCcw } from 'lucide-react';
 import { ErrorMessage, btnPrimary, inputCls, labelCls } from '../components/ui';
+import Logo from '../components/Logo';
 
 const DEMO_ACCOUNTS = [
   { label: 'Master Admin', email: 'master@leadtrack.demo' },
@@ -37,7 +38,7 @@ export default function LoginPage({ demoMode, onLogin, onResetDemo }: {
     <div className="flex min-h-screen items-center justify-center bg-emerald-50 px-4 py-10">
       <div className="w-full max-w-md rounded-2xl border border-emerald-100 bg-white p-6 shadow-lg sm:p-8">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700 text-lg font-bold text-white">L</span>
+          <Logo className="h-11 w-11 shrink-0" />
           <div>
             <h1 className="text-xl font-bold text-slate-900">LeadTrack</h1>
             <p className="text-sm text-slate-500">Lead &amp; Target Tracking Portal</p>
