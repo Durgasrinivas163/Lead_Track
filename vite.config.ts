@@ -11,7 +11,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/*.png'],
+      includeAssets: ['icons/*.png', 'logo.png'],
       manifest: {
         name: 'LeadTrack — Lead & Target Tracking',
         short_name: 'LeadTrack',
