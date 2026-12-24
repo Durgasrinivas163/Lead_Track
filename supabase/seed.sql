@@ -1,0 +1,28 @@
+-- LeadTrack v2 — optional dummy seed data for a live Supabase project.
+-- Run AFTER the migration and AFTER creating Auth users + profiles for
+-- DO-A, DO-B, Agent A1, Agent A2, Agent B1 (see README "Dummy data").
+-- Replace the five UUID placeholders below with those profiles' ids.
+-- Demo mode (no Supabase) already ships equivalent seed data in src/lib/seed.ts.
+
+-- Example: uncomment, fill in UUIDs, and run in the SQL Editor.
+--
+-- insert into public.leads (name, mobile, area, occupation, source, product,
+--   expected_premium, actual_premium, stage_id, notes, agent_id, team_do_id, issued_at)
+-- values
+--   ('Ramesh Gupta', '9876543210', 'Anna Nagar', 'Shop Owner', 'Referral', 'Term Plan',
+--    30000, 28500, '00000000-0000-4000-8000-000000000107', 'Policy issued.',
+--    '<AGENT_A1_UUID>', '<DO_A_UUID>', now()),
+--   ('Priya Sharma', '9812345678', 'Velachery', 'Teacher', 'Walk-in', 'Child Plan',
+--    24000, null, '00000000-0000-4000-8000-000000000106', 'Proposal submitted.',
+--    '<AGENT_A1_UUID>', '<DO_A_UUID>', null),
+--   ('Anil Verma', '9933012345', 'Mylapore', 'Banker', 'Referral', 'Term Plan',
+--    35000, null, '00000000-0000-4000-8000-000000000105', '',
+--    '<AGENT_B1_UUID>', '<DO_B_UUID>', null)
+-- on conflict (team_do_id, mobile) do nothing;
+--
+-- insert into public.monthly_targets (agent_id, target_month, leads, meetings, policies, premium)
+-- values
+--   ('<AGENT_A1_UUID>', to_char(now() at time zone 'Asia/Kolkata', 'YYYY-MM'), 10, 8, 4, 100000),
+--   ('<AGENT_A2_UUID>', to_char(now() at time zone 'Asia/Kolkata', 'YYYY-MM'), 8, 6, 2, 50000),
+--   ('<AGENT_B1_UUID>', to_char(now() at time zone 'Asia/Kolkata', 'YYYY-MM'), 8, 6, 3, 75000)
+-- on conflict (agent_id, target_month) do nothing;
