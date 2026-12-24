@@ -111,7 +111,8 @@ export function ConfirmDialog({ title, message, confirmLabel = 'Delete', onConfi
   );
 }
 
-export const inputCls = 'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100';
+// text-base on mobile (sm:text-sm on desktop) prevents iOS Safari auto-zoom on focus.
+export const inputCls = 'w-full rounded-lg border border-slate-300 px-3 py-2 text-base outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 sm:text-sm';
 export const labelCls = 'mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500';
-export const btnPrimary = 'inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50';
+export const btnPrimary = 'inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50';
 export const btnSecondary = 'inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50';

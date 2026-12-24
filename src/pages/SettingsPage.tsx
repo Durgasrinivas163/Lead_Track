@@ -52,7 +52,7 @@ export default function SettingsPage({ db, user, mutate, demoMode, onResetDemo }
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">Settings</h1>
+        <h1 className="text-xl font-bold sm:text-2xl">Settings</h1>
         <p className="text-sm text-slate-500">{isMaster ? 'Manage products and lead sources' : 'Products, sources and lead stages (read-only)'}</p>
       </div>
       {error && <ErrorMessage message={error} />}
