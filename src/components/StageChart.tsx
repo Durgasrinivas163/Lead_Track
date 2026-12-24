@@ -15,7 +15,7 @@ export default function StageChart({ db, leads }: { db: Db; leads: Lead[] }) {
           <XAxis dataKey="stage" tick={{ fontSize: 11 }} angle={-25} textAnchor="end" interval={0} />
           <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
           <Tooltip />
-          <Bar dataKey="leads" fill="#047857" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="leads" fill="#457A4C" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

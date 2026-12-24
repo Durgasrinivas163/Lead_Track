@@ -1,5 +1,26 @@
 @import "tailwindcss";
 
+/*
+ * Owner-supplied palette (top→bottom): #457A4C · #64B37C · #93D486 · #DCEFC4.
+ * The emerald scale is remapped onto it (interpolated between the four
+ * swatches, extended darker/lighter at the ends) so every emerald-*
+ * utility in the app uses the new palette with no component changes.
+ * Primary (emerald-700) = #457A4C — white text contrast 5.07:1.
+ */
+@theme {
+  --color-emerald-50: #eef7e2;
+  --color-emerald-100: #dcefc4;
+  --color-emerald-200: #bbe3a8;
+  --color-emerald-300: #93d486;
+  --color-emerald-400: #79c280;
+  --color-emerald-500: #64b37c;
+  --color-emerald-600: #569966;
+  --color-emerald-700: #457a4c;
+  --color-emerald-800: #3a6640;
+  --color-emerald-900: #2f5334;
+  --color-emerald-950: #243f28;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
 }
