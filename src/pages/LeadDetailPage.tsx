@@ -132,7 +132,7 @@ export default function LeadDetailPage({ db, user, leadId, mutate, onBack }: {
 
           <h2 className="mb-3 mt-6 flex items-center gap-2 font-semibold"><CalendarClock className="h-5 w-5 text-emerald-700" /> Next follow-up</h2>
           <div className="flex flex-wrap gap-2">
-            <input type="date" aria-label="Next follow-up date" className={`${inputCls} w-auto`} value={followUp} onChange={(e) => setFollowUpDate(e.target.value)} />
+            <input type="date" aria-label="Next follow-up date" className={inputCls} style={{ width: 'auto' }} value={followUp} onChange={(e) => setFollowUpDate(e.target.value)} />
             <button type="button" className={btnSecondary}
               onClick={() => run((d) => setFollowUp(d, user, lead.id, followUp || null), 'Follow-up updated.')}>
               Save follow-up

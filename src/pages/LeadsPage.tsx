@@ -54,17 +54,21 @@ export default function LeadsPage({ db, user, mutate, onOpenLead }: {
         </section>
       )}
 
-      {/* Search + stage stay on one row at every width */}
-      <div className="flex gap-2">
+      {/* Search + stage stay on one row at every width. Widths live on the
+          wrappers (select's inputCls carries w-full, which would otherwise
+          override a width class on the select itself and crush the search). */}
+      <div className="flex items-stretch gap-2">
         <label className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden />
           <input className={`${inputCls} h-10 pl-9`} placeholder="Search name, mobile or area…" value={search}
             onChange={(e) => setSearch(e.target.value)} aria-label="Search leads" />
         </label>
-        <select className={`${inputCls} h-10 w-[36%] shrink-0 sm:w-52`} value={stageId} onChange={(e) => setStageId(e.target.value)} aria-label="Filter by stage">
-          <option value="">All stages</option>
-          {sortedStages(db).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-        </select>
+        <div className="w-[36%] shrink-0 sm:w-52">
+          <select className={`${inputCls} h-10`} value={stageId} onChange={(e) => setStageId(e.target.value)} aria-label="Filter by stage">
+            <option value="">All stages</option>
+            {sortedStages(db).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          </select>
+        </div>
       </div>
 
       <LeadTable db={db} leads={leads} showAgent={user.role !== 'agent'} onOpen={onOpenLead} />
