@@ -10,6 +10,7 @@ import AgentDashboard from './agent/AgentDashboard';
 import LeadsPage from './pages/LeadsPage';
 import LeadDetailPage from './pages/LeadDetailPage';
 import TargetsPage from './pages/TargetsPage';
+import MeetingsPage from './pages/MeetingsPage';
 import TeamPage from './pages/TeamPage';
 import SettingsPage from './pages/SettingsPage';
 import { loadDemoDb, loadDemoSession, resetDemoDb, saveDemoDb, saveDemoSession } from './lib/store';
@@ -158,6 +159,15 @@ export default function App() {
           <LeadDetailPage db={db} user={user} leadId={route.id} mutate={mutate} onBack={() => navigate({ name: 'leads' })} />
         ) : route.name === 'targets' ? (
           <TargetsPage db={db} user={user} mutate={mutate} />
+        ) : route.name === 'meetings' || route.name === 'meeting' ? (
+          <MeetingsPage
+            db={db}
+            user={user}
+            mutate={mutate}
+            selectedMeetingId={route.name === 'meeting' ? route.id : null}
+            onOpenMeeting={(id) => navigate({ name: 'meeting', id })}
+            onBackToList={() => navigate({ name: 'meetings' })}
+          />
         ) : route.name === 'team' ? (
           <TeamPage db={db} user={user} mutate={mutate} demoMode={demoMode} />
         ) : (

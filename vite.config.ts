@@ -4,8 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
-  server: { host: '0.0.0.0', allowedHosts: true },
-  preview: { host: '0.0.0.0', allowedHosts: true },
+  server: { host: '0.0.0.0', port: 3000, allowedHosts: true },
+  preview: { host: '0.0.0.0', port: 3000, allowedHosts: true },
   plugins: [
     react(),
     tailwindcss(),
@@ -34,6 +34,7 @@ export default defineConfig({
         // Supabase are intentionally NOT cached, so leads/targets are
         // always fresh when online; the shell still opens offline.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
       },

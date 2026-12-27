@@ -71,5 +71,5 @@ export function seedDb(now = new Date()): Db {
     { id: 't-b1', agentId: 'u-b1', month, leads: 8, meetings: 6, policies: 3, premium: 75000 },
   ];
 
-  return { profiles, stages, products, sources, leads, history, activities, targets };
+  return { profiles, stages, products, sources, leads, history, activities, targets, meetings: [] };
 }
