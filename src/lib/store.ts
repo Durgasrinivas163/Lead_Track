@@ -8,10 +8,7 @@ const SESSION_KEY = 'leadtrack-v2-demo-session';
 export function loadDemoDb(): Db {
   try {
     const raw = localStorage.getItem(DB_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<Db>;
-      return { ...parsed, meetings: Array.isArray(parsed.meetings) ? parsed.meetings : [] } as Db;
-    }
+    if (raw) return JSON.parse(raw) as Db;
   } catch { /* fall through to seed */ }
   const db = seedDb();
   saveDemoDb(db);

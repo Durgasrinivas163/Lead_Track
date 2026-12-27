@@ -70,60 +70,6 @@ export interface Target {
   premium: number;
 }
 
-export type MeetingType =
-  | 'target_review'
-  | 'performance_review'
-  | 'business_discussion'
-  | 'monthly_review'
-  | 'general_meeting';
-
-export type MeetingStatus = 'scheduled' | 'completed' | 'cancelled' | 'rescheduled';
-
-export type ParticipantRole = 'do' | 'agent';
-
-export interface Meeting {
-  id: string;
-  meetingTitle: string;
-  meetingType: MeetingType;
-  participantId: string;
-  participantRole: ParticipantRole;
-  meetingDate: string; // YYYY-MM-DD
-  startTime: string; // HH:MM
-  endTime: string; // HH:MM
-  location: string; // physical location or meeting URL
-  agenda: string;
-  targetAmount: number;
-  expectedAchievement: number;
-  actualAchievement: number | null; // only populated once recorded on outcome
-  meetingStatus: MeetingStatus;
-  notes: string;
-  discussionSummary: string;
-  performanceObservations: string;
-  challenges: string;
-  actionItems: string;
-  remarks: string;
-  nextFollowupDate: string | null; // YYYY-MM-DD
-  cancellationReason: string;
-  createdBy: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export const MEETING_TYPE_LABEL: Record<MeetingType, string> = {
-  target_review: 'Target Review',
-  performance_review: 'Performance Review',
-  business_discussion: 'Business Discussion',
-  monthly_review: 'Monthly Review',
-  general_meeting: 'General Meeting',
-};
-
-export const MEETING_STATUS_LABEL: Record<MeetingStatus, string> = {
-  scheduled: 'Scheduled',
-  completed: 'Completed',
-  cancelled: 'Cancelled',
-  rescheduled: 'Rescheduled',
-};
-
 export interface Db {
   profiles: Profile[];
   stages: Stage[];
@@ -133,7 +79,6 @@ export interface Db {
   history: StageHistory[];
   activities: Activity[];
   targets: Target[];
-  meetings: Meeting[];
 }
 
 export const ROLE_LABEL: Record<Role, string> = {

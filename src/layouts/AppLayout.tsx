@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CalendarDays, LayoutDashboard, LogOut, Settings, Target, UserRound, Users } from 'lucide-react';
+import { LayoutDashboard, LogOut, Settings, Target, UserRound, Users } from 'lucide-react';
 import type { Profile } from '../types';
 import { ROLE_LABEL } from '../types';
 import InstallPrompt from '../components/InstallPrompt';
@@ -10,8 +10,6 @@ export type Route =
   | { name: 'leads' }
   | { name: 'lead'; id: string }
   | { name: 'targets' }
-  | { name: 'meetings' }
-  | { name: 'meeting'; id: string }
   | { name: 'team' }
   | { name: 'settings' };
 
@@ -21,8 +19,6 @@ export function routeToHash(route: Route): string {
     case 'leads': return '#/leads';
     case 'lead': return `#/leads/${route.id}`;
     case 'targets': return '#/targets';
-    case 'meetings': return '#/meetings';
-    case 'meeting': return `#/meetings/${route.id}`;
     case 'team': return '#/team';
     case 'settings': return '#/settings';
   }
@@ -33,8 +29,6 @@ export function hashToRoute(hash: string): Route {
   if (parts[0] === 'leads' && parts[1]) return { name: 'lead', id: decodeURIComponent(parts[1]) };
   if (parts[0] === 'leads') return { name: 'leads' };
   if (parts[0] === 'targets') return { name: 'targets' };
-  if (parts[0] === 'meetings' && parts[1]) return { name: 'meeting', id: decodeURIComponent(parts[1]) };
-  if (parts[0] === 'meetings') return { name: 'meetings' };
   if (parts[0] === 'team') return { name: 'team' };
   if (parts[0] === 'settings') return { name: 'settings' };
   return { name: 'dashboard' };
@@ -44,7 +38,6 @@ const NAV = [
   { route: { name: 'dashboard' } as Route, label: 'Dashboard', icon: LayoutDashboard, adminOnly: false },
   { route: { name: 'leads' } as Route, label: 'Leads', icon: UserRound, adminOnly: false },
   { route: { name: 'targets' } as Route, label: 'Targets', icon: Target, adminOnly: false },
-  { route: { name: 'meetings' } as Route, label: 'Meetings', icon: CalendarDays, adminOnly: false },
   { route: { name: 'team' } as Route, label: 'Team', icon: Users, adminOnly: true },
   { route: { name: 'settings' } as Route, label: 'Settings', icon: Settings, adminOnly: true },
 ];
@@ -58,10 +51,7 @@ export default function AppLayout({ user, route, demoMode, onNavigate, onLogout,
   children: ReactNode;
 }) {
   const items = NAV.filter((n) => !n.adminOnly || user.role !== 'agent');
-  const isActive = (r: Route) =>
-    r.name === route.name
-    || (r.name === 'leads' && route.name === 'lead')
-    || (r.name === 'meetings' && route.name === 'meeting');
+  const isActive = (r: Route) => r.name === route.name || (r.name === 'leads' && route.name === 'lead');
   const initials = user.name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 
   const brand = (compact = false) => (
